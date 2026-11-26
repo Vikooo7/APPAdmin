@@ -1,5 +1,6 @@
 package com.example.rutalogadmin.ui.screens
 
+import com.example.rutalogadmin.ui.theme.FuenteGuia
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -178,7 +179,7 @@ private fun FilaRiesgo(
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text(e.envio.numeroGuia, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.titleSmall)
+                    Text(e.envio.numeroGuia, fontFamily = FuenteGuia, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.titleSmall)
                     Text(
                         text = listOfNotNull(e.envio.ruta, e.zona).joinToString(" · "),
                         style = MaterialTheme.typography.bodySmall,

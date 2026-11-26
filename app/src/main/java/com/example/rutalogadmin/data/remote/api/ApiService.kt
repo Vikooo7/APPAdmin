@@ -1,5 +1,10 @@
 package com.example.rutalogadmin.data.remote.api
 
+import com.example.rutalogadmin.data.remote.dto.EstadoPersonalRequest
+import com.example.rutalogadmin.data.remote.dto.PersonaDto
+import com.example.rutalogadmin.data.remote.dto.AltaPersonalRequest
+import com.example.rutalogadmin.data.remote.dto.PersonalResponse
+import retrofit2.http.PATCH
 import com.example.rutalogadmin.data.remote.dto.ActualizarEnvioRequest
 import com.example.rutalogadmin.data.remote.dto.AprobarRequest
 import com.example.rutalogadmin.data.remote.dto.FacturacionResponse
@@ -122,4 +127,16 @@ interface ApiService {
     /** Una entrega fallida vuelve a salir a reparto (estado REPROGRAMADO). */
     @POST("api/envios/{id}/reprogramar")
     suspend fun reprogramar(@Path("id") id: Int, @Body cuerpo: ReprogramarRequest): Response<EnvioDto>
+
+    /** Personal: couriers, operadores y administradores que esta persona puede gestionar. */
+    @GET("api/personal")
+    suspend fun obtenerPersonal(): Response<PersonalResponse>
+
+    /** Contratar (alta). Si el correo era de alguien dado de baja con el mismo rol, lo reactiva. */
+    @POST("api/personal")
+    suspend fun altaPersonal(@Body cuerpo: AltaPersonalRequest): Response<PersonaDto>
+
+    /** Baja (despido o renuncia) con activo = false, o reactivación con activo = true. */
+    @PATCH("api/personal/{id}")
+    suspend fun cambiarEstadoPersonal(@Path("id") id: Int, @Body cuerpo: EstadoPersonalRequest): Response<PersonaDto>
 }

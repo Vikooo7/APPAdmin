@@ -1,5 +1,6 @@
 package com.example.rutalogadmin.ui.screens
 
+import com.example.rutalogadmin.ui.theme.FuenteGuia
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -119,7 +120,7 @@ private fun FilaPendiente(p: PendienteRemitenteDto) {
         if (p.cuentaBanco == null) {
             Text("Sin cuenta Banco Andino registrada: no se podrá transferir.", color = RojoMal, style = MaterialTheme.typography.bodySmall)
         } else {
-            Text("Cuenta ${p.cuentaBanco}", fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall)
+            Text("Cuenta ${p.cuentaBanco}", fontFamily = FuenteGuia, style = MaterialTheme.typography.bodySmall)
         }
     }
 }
@@ -138,7 +139,7 @@ private fun FilaLiquidacion(l: LiquidacionDto, esAdministrador: Boolean, aproban
         Fila("Recaudado − envíos", "${formatoSoles(l.recaudado)} − ${formatoSoles(l.costoEnvios)}")
         Fila("Neto", formatoSoles(l.neto), negrita = true)
         if (transferida) {
-            Text("Operación ${l.nroOperacion} → ${l.cuentaDestino}", fontFamily = FontFamily.Monospace, color = MaterialTheme.colorScheme.primary)
+            Text("Operación ${l.nroOperacion} → ${l.cuentaDestino}", fontFamily = FuenteGuia, color = MaterialTheme.colorScheme.primary)
         } else if (esAdministrador) {
             Button(onClick = onAprobar, enabled = !aprobando, modifier = Modifier.fillMaxWidth()) {
                 Text(if (aprobando) "Transfiriendo con Banco Andino…" else "Aprobar y transferir ${formatoSoles(l.neto)}")
@@ -245,7 +246,7 @@ private fun FilaSolicitud(s: SolicitudCreditoDto) {
         s.cuota?.let {
             Fila("Cuota mensual", formatoSoles(it), negrita = true)
             s.tasaAnual?.let { t -> Fila("Tasa efectiva anual", "%.1f %%".format(t * 100)) }
-            s.nroDesembolso?.let { n -> Text("Desembolso: operación $n", fontFamily = FontFamily.Monospace, color = MaterialTheme.colorScheme.primary) }
+            s.nroDesembolso?.let { n -> Text("Desembolso: operación $n", fontFamily = FuenteGuia, color = MaterialTheme.colorScheme.primary) }
             val cronograma = s.cronograma.orEmpty()
             if (cronograma.isNotEmpty()) {
                 Text("Primeras cuotas", style = MaterialTheme.typography.labelMedium)

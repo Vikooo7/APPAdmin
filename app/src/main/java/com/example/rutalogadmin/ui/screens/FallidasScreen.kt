@@ -1,5 +1,6 @@
 package com.example.rutalogadmin.ui.screens
 
+import com.example.rutalogadmin.ui.theme.FuenteGuia
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -194,7 +195,7 @@ private fun TarjetaFallida(
                     Text(
                         text = fallida.numeroGuia,
                         style = MaterialTheme.typography.titleMedium,
-                        fontFamily = FontFamily.Monospace,
+                        fontFamily = FuenteGuia,
                         fontWeight = FontWeight.Bold
                     )
                     Text(text = fallida.ruta, style = MaterialTheme.typography.bodySmall)

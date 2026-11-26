@@ -1,5 +1,6 @@
 package com.example.rutalogadmin.ui.components
 
+import com.example.rutalogadmin.ui.theme.FuenteGuia
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -61,7 +62,7 @@ fun ItemCard(
                 Text(
                     text = envio.numeroGuia,
                     style = MaterialTheme.typography.titleSmall,
-                    fontFamily = FontFamily.Monospace,
+                    fontFamily = FuenteGuia,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.weight(1f)
                 )

@@ -1,5 +1,8 @@
 package com.example.rutalogadmin.ui.screens
 
+import androidx.compose.material.icons.filled.Badge
+import com.example.rutalogadmin.ui.components.conteoAnimado
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -73,6 +76,8 @@ fun HomeScreen(
     riesgoAlto: Int?,
     onRiesgo: () -> Unit,
     onTablero: () -> Unit,
+    /** Altas y bajas del personal (el operador gestiona couriers; el administrador, a todos). */
+    onPersonal: () -> Unit,
     onEnvio: (Envio) -> Unit,
     onPestana: (PestanaOperador) -> Unit,
     onCerrarSesion: () -> Unit
@@ -116,6 +121,23 @@ fun HomeScreen(
                         Estadistica(porEstado[EstadoEnvio.ENTREGADO] ?: 0, "Entregados", Modifier.weight(1f))
                     }
                 }
+            }
+
+            // Lo urgente primero: el operador ve de un vistazo qué necesita acción hoy.
+            item {
+                RequiereAtencion(
+                    pendientes = listOfNotNull(
+                        porAsignar.size.takeIf { it > 0 }?.let {
+                            Pendiente(Icons.Default.AssignmentInd, if (it == 1) "1 envío sin courier" else "$it envíos sin courier", onAsignar)
+                        },
+                        riesgoAlto?.takeIf { it > 0 }?.let {
+                            Pendiente(Icons.Default.Insights, if (it == 1) "1 entrega con riesgo alto" else "$it entregas con riesgo alto", onRiesgo)
+                        },
+                        fallidas.takeIf { it > 0 }?.let {
+                            Pendiente(Icons.Default.ReportProblem, if (it == 1) "1 entrega fallida por reprogramar" else "$it entregas fallidas por reprogramar", onFallidas)
+                        }
+                    )
+                )
             }
 
             item {
@@ -204,6 +226,18 @@ fun HomeScreen(
                         )
                     }
                 }
+            }
+
+            // Personal: contratar y dar de baja a quienes usan la App Courier y la App Admin.
+            item {
+                AccionRapida(
+                    titulo = "Personal",
+                    subtitulo = if (esAdministrador) "Couriers, operadores y administradores" else "Contratar y dar de baja couriers",
+                    icono = Icons.Default.Badge,
+                    color = MaterialTheme.colorScheme.tertiary,
+                    onClick = onPersonal,
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
 
             item {
@@ -315,7 +349,7 @@ private fun FilaEstado(
 private fun Estadistica(valor: Int, etiqueta: String, modifier: Modifier = Modifier) {
     Column(modifier = modifier) {
         Text(
-            text = valor.toString(),
+            text = conteoAnimado(valor).toString(),
             color = Color.White,
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold
@@ -364,6 +398,54 @@ private fun AccionRapida(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+        }
+    }
+}
+
+private data class Pendiente(val icono: ImageVector, val texto: String, val onClick: () -> Unit)
+
+/** Lista corta con lo que necesita acción hoy; si no hay nada, lo dice. */
+@Composable
+private fun RequiereAtencion(pendientes: List<Pendiente>) {
+    Card(
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = if (pendientes.isEmpty()) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.errorContainer
+        ),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(modifier = Modifier.padding(vertical = 8.dp)) {
+            Text(
+                text = if (pendientes.isEmpty()) "Todo al día: no hay pendientes urgentes" else "Requiere atención",
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = if (pendientes.isEmpty()) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onErrorContainer,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+            )
+            pendientes.forEach { p ->
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable(onClick = p.onClick)
+                        .padding(horizontal = 16.dp, vertical = 12.dp)
+                ) {
+                    Icon(p.icono, contentDescription = null, tint = MaterialTheme.colorScheme.onErrorContainer)
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Text(
+                        text = p.texto,
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onErrorContainer,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Icon(
+                        Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onErrorContainer
+                    )
+                }
+            }
         }
     }
 }

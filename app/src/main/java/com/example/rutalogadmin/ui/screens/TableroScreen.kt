@@ -1,5 +1,6 @@
 package com.example.rutalogadmin.ui.screens
 
+import com.example.rutalogadmin.ui.theme.FuenteGuia
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -138,7 +139,7 @@ private fun TarjetaIndicador(i: IndicadorDto, modifier: Modifier) {
     ) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(i.nombre, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(ReglasTablero.valor(i), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold, fontFamily = FontFamily.Monospace, maxLines = 1)
+            Text(ReglasTablero.valor(i), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold, fontFamily = FuenteGuia, maxLines = 1)
             Text(
                 ReglasTablero.variacion(i) ?: "sin dato de la semana anterior",
                 style = MaterialTheme.typography.labelSmall,

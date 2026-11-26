@@ -239,7 +239,7 @@ Cuando el servidor rechaza un cambio, la pantalla Sincronización muestra el mot
 
 ### 6.3. Error del servidor
 
-1. Activar "Simular error del servidor" en la pantalla Sincronización.
+1. En la pantalla Sincronización, abrir "Herramientas de prueba" (al final) y activar "Simular error del servidor".
 2. Guardar un cambio y sincronizar: la API responde 503 y la operación se conserva en la cola.
 3. Desactivar el interruptor y sincronizar: se envía.
 

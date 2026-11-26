@@ -1,5 +1,8 @@
 package com.example.rutalogadmin.ui.navigation
 
+import com.example.rutalogadmin.ui.screens.PersonalScreen
+import com.example.rutalogadmin.viewmodel.PersonalViewModel
+import com.example.rutalogadmin.ui.components.LocalUsuarioActual
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -59,6 +62,7 @@ object Rutas {
     const val CREDITO = "credito"
     const val RIESGO = "riesgo"
     const val TABLERO = "tablero"
+    const val PERSONAL = "personal"
 
     fun detalle(id: Int) = "detalle/$id"
     fun formulario(id: Int) = "formulario/$id"
@@ -76,6 +80,7 @@ fun AppNavigation(
     operacionViewModel: OperacionViewModel,
     pagosViewModel: PagosViewModel,
     riesgoViewModel: RiesgoViewModel,
+    personalViewModel: PersonalViewModel,
     navController: NavHostController = rememberNavController()
 ) {
     val riesgo by riesgoViewModel.estado.collectAsState()
@@ -117,6 +122,7 @@ fun AppNavigation(
         authViewModel.cerrarSesion(motivo)
         envioViewModel.limpiarFiltros()
         riesgoViewModel.limpiar()
+        personalViewModel.limpiar()
         navController.navigate(Rutas.LOGIN) {
             popUpTo(navController.graph.id) { inclusive = true }
         }
@@ -130,7 +136,8 @@ fun AppNavigation(
 
     CompositionLocalProvider(
         LocalEnLinea provides sync.enLinea,
-        LocalOperacionesEnCola provides sync.operaciones.size
+        LocalOperacionesEnCola provides sync.operaciones.size,
+        LocalUsuarioActual provides auth.usuario
     ) {
         NavHost(
             navController = navController,
@@ -199,6 +206,7 @@ fun AppNavigation(
                     riesgoAlto = riesgo.respuesta?.resumen?.riesgoAlto,
                     onRiesgo = irARiesgo,
                     onTablero = { navController.navigate(Rutas.TABLERO) { launchSingleTop = true } },
+                    onPersonal = { navController.navigate(Rutas.PERSONAL) { launchSingleTop = true } },
                     onEnvio = { navController.navigate(Rutas.detalle(it.id)) },
                     onPestana = irAPestana,
                     onCerrarSesion = cerrarSesion
@@ -349,6 +357,20 @@ fun AppNavigation(
                     onPedir = riesgoViewModel::pedirConfirmacion,
                     onConfirmar = riesgoViewModel::registrarConfirmacion,
                     onAvisoDia = riesgoViewModel::enviarAvisoDia,
+                    onVolver = { navController.popBackStack() }
+                )
+            }
+
+            // Personal: contratar (alta) y despido o renuncia (baja) de couriers, operadores y administradores.
+            composable(Rutas.PERSONAL) {
+                SesionRequerida(hayUsuario = haySesion, onSinSesion = cerrarSesion)
+                val estado by personalViewModel.estado.collectAsState()
+                PersonalScreen(
+                    estado = estado,
+                    onCargar = personalViewModel::cargar,
+                    onElegirRol = personalViewModel::elegirRol,
+                    onAlta = personalViewModel::alta,
+                    onCambiarEstado = personalViewModel::cambiarEstado,
                     onVolver = { navController.popBackStack() }
                 )
             }

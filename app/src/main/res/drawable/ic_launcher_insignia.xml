@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Insignia del ícono: panel de control azul marino: la app del operador. Distingue esta app de RutaLog Cliente, que lleva el logo solo. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Borde blanco para separarla del logo -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M71,57.5 A13.5,13.5 0 1,1 70.99,57.5 Z" />
+    <path
+        android:fillColor="#0B2F5B"
+        android:pathData="M71,59 A12,12 0 1,1 70.99,59 Z" />
+    <group
+        android:translateX="64"
+        android:translateY="64"
+        android:scaleX="0.5833"
+        android:scaleY="0.5833">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M3,13h8V3H3v10zM3,21h8v-6H3v6zM13,21h8V11h-8v10zM13,3v6h8V3h-8z" />
+    </group>
+</vector>

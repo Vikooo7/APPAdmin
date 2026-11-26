@@ -1,5 +1,7 @@
 package com.example.rutalogadmin.ui.screens
 
+import com.example.rutalogadmin.ui.components.BotonCopiarGuia
+import com.example.rutalogadmin.ui.theme.FuenteGuia
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -102,13 +104,16 @@ fun DetailScreen(
                                 color = Color.White.copy(alpha = 0.7f),
                                 style = MaterialTheme.typography.labelMedium
                             )
-                            Text(
-                                text = envio.numeroGuia,
-                                color = Color.White,
-                                style = MaterialTheme.typography.titleLarge,
-                                fontFamily = FontFamily.Monospace,
-                                fontWeight = FontWeight.Bold
-                            )
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(
+                                    text = envio.numeroGuia,
+                                    color = Color.White,
+                                    style = MaterialTheme.typography.titleLarge,
+                                    fontFamily = FuenteGuia,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                BotonCopiarGuia(guia = envio.numeroGuia)
+                            }
                         }
                         EstadoBadge(estado = estado, sobreFondoOscuro = true)
                     }

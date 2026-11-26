@@ -1,5 +1,6 @@
 package com.example.rutalogadmin.di
 
+import com.example.rutalogadmin.data.repository.PersonalRepository
 import android.content.Context
 import com.example.rutalogadmin.data.local.AppDatabase
 import com.example.rutalogadmin.data.local.SesionSegura
@@ -43,6 +44,7 @@ class AppContainer(context: Context) {
     val operacionRepository = OperacionRepository(db, api)
     val pagosRepository = PagosRepository(api)
     val riesgoRepository = RiesgoRepository(api)
+    val personalRepository = PersonalRepository(api)
 
     /** RF13: deja programado el envío de la cola para cuando haya conexión, aunque la app se cierre. */
     fun programarSincronizacion() {

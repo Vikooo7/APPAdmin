@@ -1,5 +1,6 @@
 package com.example.rutalogadmin.ui.screens
 
+import com.example.rutalogadmin.ui.theme.FuenteGuia
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -222,7 +223,7 @@ private fun FilaAsignable(envio: Envio, marcado: Boolean, habilitado: Boolean, r
                 Text(
                     text = envio.numeroGuia,
                     style = MaterialTheme.typography.titleSmall,
-                    fontFamily = FontFamily.Monospace,
+                    fontFamily = FuenteGuia,
                     fontWeight = FontWeight.SemiBold
                 )
                 Text(

@@ -1,5 +1,9 @@
 package com.example.rutalogadmin
 
+import com.example.rutalogadmin.viewmodel.PersonalViewModel
+import com.example.rutalogadmin.ui.components.PreferenciaMenu
+import androidx.compose.runtime.LaunchedEffect
+import com.example.rutalogadmin.ui.theme.PreferenciaTema
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -34,7 +38,18 @@ class MainActivity : ComponentActivity() {
 
         val contenedor = (application as RutaLogAdminApplication).contenedor
 
+        PreferenciaTema.cargar(this)
+        PreferenciaMenu.cargar(this)
         setContent {
+            val oscuro = PreferenciaTema.esOscuro()
+            LaunchedEffect(oscuro) {
+                // La barra superior siempre es azul; la de navegación del sistema sigue el tema elegido.
+                enableEdgeToEdge(
+                    statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+                    navigationBarStyle = if (oscuro) SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+                    else SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
+                )
+            }
             RutaLogTheme {
                 val authViewModel: AuthViewModel = viewModel(
                     factory = AuthViewModel.factory(contenedor.authRepository)
@@ -61,9 +76,11 @@ class MainActivity : ComponentActivity() {
                 )
                 val pagosViewModel: PagosViewModel = viewModel(factory = PagosViewModel.factory(contenedor.pagosRepository))
                 val riesgoViewModel: RiesgoViewModel = viewModel(factory = RiesgoViewModel.factory(contenedor.riesgoRepository))
+                val personalViewModel: PersonalViewModel = viewModel(factory = PersonalViewModel.factory(contenedor.personalRepository))
                 AppNavigation(
                     pagosViewModel = pagosViewModel,
                     riesgoViewModel = riesgoViewModel,
+                    personalViewModel = personalViewModel,
                     authViewModel = authViewModel,
                     envioViewModel = envioViewModel,
                     syncViewModel = syncViewModel,
