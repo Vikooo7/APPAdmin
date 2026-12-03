@@ -10,7 +10,42 @@ App Admin (Compose · MVVM · Room) → API RutaLog (Vercel) → Neon (PostgreSQ
 
 La documentación completa está en [app/src/main/java/com/example/rutalogadmin/README.md](app/src/main/java/com/example/rutalogadmin/README.md).
 
-## Cómo probarla
+## Arquitectura
+
+Patrón **MVVM** con una sola fuente de verdad local: la pantalla observa al ViewModel, el ViewModel pide los datos al repositorio y el repositorio decide si lee de **Room** (sin conexión) o de la **API** (Retrofit). Lo que se registra sin señal queda en una cola con `uuidOperacion` y **WorkManager** lo envía al volver la conexión; el servidor no lo registra dos veces.
+
+```mermaid
+flowchart LR
+  UI["ui/screens<br>(Jetpack Compose)"] --> VM["viewmodel<br>(StateFlow)"]
+  VM --> REPO["data/repository"]
+  REPO --> ROOM[("data/local<br>Room + cola de operaciones")]
+  REPO --> API["data/remote<br>Retrofit"]
+  W["worker<br>WorkManager"] --> REPO
+  API -->|HTTPS + JWT| VERCEL["API RutaLog<br>(Vercel)"]
+  VERCEL --> NEON[("Neon<br>PostgreSQL")]
+  VERCEL --> BANCO["Banco Andino<br>/banco"]
+  VERCEL -->|push| FCM["Firebase<br>Cloud Messaging"]
+```
+
+| Capa | Carpeta | Ejemplo |
+|---|---|---|
+| Pantallas | `ui/screens` | Inicio ("Requiere atención"), `AsignacionScreen.kt`, Riesgo de falla, Tablero, `PagosScreens.kt` (liquidaciones), `PersonalScreen.kt` |
+| ViewModel | `viewmodel` | `PersonalViewModel.kt` y uno por pantalla |
+| Repositorio | `data/repository` | Envíos con cola sin conexión, pagos, riesgo, personal |
+| Local / Remoto | `data/local`, `data/remote` | Room y Retrofit (`ApiService.kt`) |
+| Dependencias | `di/AppContainer.kt` | Creadas a mano, sin Hilt |
+
+**Roles:** con la misma app entran el **operador** (`supervisor@`) y el **administrador** (`operador@`). Solo el administrador aprueba liquidaciones, ve Mi crédito y gestiona operadores y administradores; el operador gestiona couriers. La API vuelve a comprobar el rol en cada petición.
+
+## Capturas
+
+| Inicio del administrador | Asignar con pronóstico (ML-03) | Riesgo de falla (ML-01) | Tablero semanal |
+|---|---|---|---|
+| <img src="docs/capturas/36-admin-inicio-administrador.jpg" width="200"> | <img src="docs/capturas/55-asignar-pronostico.jpg" width="200"> | <img src="docs/capturas/51-riesgo-arriba.jpg" width="200"> | <img src="docs/capturas/58-tablero-arriba.jpg" width="200"> |
+
+> Capturas de las pruebas en celular (18/11/2026), antes del rediseño visual final; el flujo es el mismo.
+
+## Cómo ejecutarla
 
 **Instalar (lo más rápido):** descargar `RutaLog-Admin.apk` desde **Releases** (columna derecha de esta página) en
 un celular con Android 10 o superior, permitir "instalar apps de origen desconocido" y abrirla. Con este APK funciona
