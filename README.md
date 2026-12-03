@@ -51,8 +51,7 @@ flowchart LR
 un celular con Android 10 o superior, permitir "instalar apps de origen desconocido" y abrirla. Con este APK funciona
 todo, incluido **Entrar con Google** (solo para cuentas que ya existen).
 
-**O compilarla:** abrir esta carpeta en Android Studio y pulsar **Run**. Incluye `app/google-services.json`
-(proyecto Firebase `rutalog-peru`). En un APK compilado en otra PC, *Entrar con Google* necesita que la huella
+**O compilarla:** abrir esta carpeta en Android Studio y pulsar **Run**. Antes, copiar `app/google-services.json` (proyecto Firebase `rutalog-peru`): **no se sube a GitHub** porque contiene la clave del proyecto Firebase; se descarga en la consola de Firebase → Configuración del proyecto → Tus apps, o se pide al autor. Los APK de Releases ya lo traen, así que para instalar y probar no hace falta. En un APK compilado en otra PC, *Entrar con Google* necesita que la huella
 SHA-1 de esa PC se registre en Firebase; el ingreso con correo y clave funciona siempre.
 
 La app usa la API publicada (`https://app-api-rutalog.vercel.app`): no hace falta levantar ningún servidor.

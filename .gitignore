@@ -17,3 +17,6 @@ local.properties
 /.claude
 /.idea/deploymentTargetSelector.xml
 /.idea/deviceManager.xml
+
+# Configuración de Firebase: se copia a mano, no se sube
+app/google-services.json
